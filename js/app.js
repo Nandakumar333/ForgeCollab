@@ -428,6 +428,8 @@ const ForgeApp = (() => {
     updateNotificationCount();
 
     // Register all route handlers
+    ForgeRouter.register('login', AuthModule.renderLogin);
+    ForgeRouter.register('onboarding', AuthModule.renderOnboarding);
     ForgeRouter.register('dashboard', DashboardModule.render);
     ForgeRouter.register('forum', ForumModule.render);
     ForgeRouter.register('chat', ChatModule.render);
@@ -440,6 +442,27 @@ const ForgeApp = (() => {
     ForgeRouter.register('rag', RAGModule.render);
     ForgeRouter.register('settings', SettingsModule.render);
     ForgeRouter.register('audit', AuditModule.render);
+
+    // Register router guard for auth
+    ForgeRouter.beforeEach((to, from) => {
+      const isAuthenticated = ForgeStore.get('auth.isAuthenticated');
+      const isAuthRoute = to === 'login' || to === 'onboarding';
+
+      const shell = document.getElementById('app-shell');
+      if (shell) {
+        shell.classList.toggle('auth-mode', isAuthRoute);
+      }
+
+      if (!isAuthenticated && !isAuthRoute) {
+        ForgeRouter.navigate('login');
+        return false;
+      }
+      if (isAuthenticated && isAuthRoute) {
+        ForgeRouter.navigate('dashboard');
+        return false;
+      }
+      return true;
+    });
 
     // Initialize router
     ForgeRouter.init();

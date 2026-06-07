@@ -186,10 +186,10 @@ const ForgeStore = (() => {
   function addAuditEntry(action, entity, entityId, payload = {}) {
     const entry = {
       id: 'audit-' + Date.now(),
-      tenantId: state.tenant.id,
-      actorId: state.auth.currentUser?.id || 'system',
-      actorName: state.auth.currentUser?.name || 'System',
-      actorRole: state.auth.currentRole,
+      tenantId: state.tenant?.id || 'tenant-1',
+      actorId: state.auth?.currentUser?.id || 'system',
+      actorName: state.auth?.currentUser?.name || 'System',
+      actorRole: state.auth?.currentRole || 'system',
       action,
       entity,
       entityId,
@@ -204,7 +204,7 @@ const ForgeStore = (() => {
   function addNotification(type, title, message, projectId, extra = {}) {
     const notification = {
       id: 'notif-' + Date.now() + Math.random().toString(36).substr(2, 4),
-      userId: state.auth.currentUser?.id,
+      userId: state.auth?.currentUser?.id || null,
       projectId: projectId || state.currentProject,
       type,
       title,

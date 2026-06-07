@@ -10,6 +10,18 @@ const ForgeRouter = (() => {
 
   // ── Route definitions with role access ──
   const routeConfig = {
+    'login': {
+      title: 'Login',
+      icon: 'users',
+      breadcrumb: ['Auth', 'Login'],
+      roles: ['*']
+    },
+    'onboarding': {
+      title: 'Onboarding',
+      icon: 'settings',
+      breadcrumb: ['Auth', 'Onboarding'],
+      roles: ['*']
+    },
     'dashboard': {
       title: 'Dashboard',
       icon: 'dashboard',
